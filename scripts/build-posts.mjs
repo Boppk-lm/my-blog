@@ -64,6 +64,7 @@ console.log(`索引完成：${list.length} 篇 → src/stores/posts.json`)
 if (problems.length) {
   console.log('\n有问题的地方：')
   for (const p of problems) console.log('  - ' + p)
+  process.exit(1)
 }
 
 // 字体覆盖检查：标题用「阿里巴巴普惠体」，字体是裁剪过的子集，

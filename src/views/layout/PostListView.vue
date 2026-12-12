@@ -28,14 +28,14 @@
 </template>
 
 <script setup lang='ts'>
-import { reactive, ref, computed } from 'vue';
+import { ref, computed } from 'vue';
 import List from '../../components/post/List.vue';
 import My from '../../components/post/My.vue';
 //用pinia控制文章列表
 import { useListStore } from '../../stores';
 const ListStore = useListStore()
 
-const ListMap = reactive(ListStore.ListMap)
+const ListMap = ListStore.ListMap
 // 文章超3行隐藏
 const LIMIT = 9
 // 控制展开

@@ -33,7 +33,7 @@
 <script setup lang='ts'>
 import My from '../../components/post/My.vue';
 // 接收文章
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useListStore } from '../../stores';
 import { loadPostBody } from '../../stores/postBody';
 import { onMounted, ref, watch } from 'vue';
@@ -85,6 +85,7 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
         return self.renderToken(tokens, idx, options)
 }
 const route = useRoute()
+const router = useRouter()
 const ListStore = useListStore()
 const postContent = ref(''); // 存储文章内容 HTML
 const tag = ref('')
@@ -125,7 +126,11 @@ watch(
    ()=>route.params.id,reader
 )
 const goBack = () => {
-        window.history.back();
+        if (window.history.length > 1 && window.history.state?.back) {
+                router.back()
+        } else {
+                router.push('/')
+        }
 }
 </script>
 
@@ -156,6 +161,26 @@ const goBack = () => {
                         color: #333;
                         font-size: 18px;
                         border: 1px solid #eaeaea;
+
+                        h1 {
+                                font-size: 1.9rem;
+                                margin: 0 0 1.4rem;
+                                padding-bottom: 0.6rem;
+                                border-bottom: 1px solid #eaeaea;
+                                color: #2c3e50;
+                                font-weight: 700;
+                                line-height: 1.35;
+                        }
+
+                        h2 {
+                                font-size: 1.45rem;
+                                margin: 2rem 0 1rem;
+                                padding-bottom: 0.4rem;
+                                border-bottom: 1px solid #f0f0f0;
+                                color: #2c3e50;
+                                font-weight: 600;
+                                line-height: 1.4;
+                        }
 
                         h3 {
                                 font-size: 1.8rem;
@@ -226,6 +251,29 @@ const goBack = () => {
                         .hljs {
                                 background: transparent;
                                 padding: 0;
+                        }
+
+                        :not(pre) > code {
+                                background-color: #f3f4f6;
+                                color: #c7254e;
+                                padding: 2px 6px;
+                                border-radius: 4px;
+                                font-size: 0.9em;
+                                font-family: 'Fira Code', 'Source Code Pro', monospace;
+                        }
+
+                        hr {
+                                border: none;
+                                border-top: 1px solid #eaeaea;
+                                margin: 1.8rem 0;
+                        }
+
+                        img {
+                                max-width: 100%;
+                                height: auto;
+                                display: block;
+                                margin: 1.2rem auto;
+                                border-radius: 6px;
                         }
 
                         a {
@@ -326,6 +374,14 @@ const goBack = () => {
                         :deep(.article-content) {
                                 padding: 5px;
                                 margin-top: 0px;
+
+                                h1 {
+                                        font-size: 1.45rem;
+                                }
+
+                                h2 {
+                                        font-size: 1.25rem;
+                                }
 
                                 h3 {
                                         font-size: 1.2rem;

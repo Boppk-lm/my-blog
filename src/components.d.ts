@@ -29,7 +29,6 @@ declare module 'vue' {
     Footer: typeof import('./components/Footer.vue')['default']
     HeroHeader: typeof import('./components/HeroHeader.vue')['default']
     List: typeof import('./components/post/List.vue')['default']
-    Loading: typeof import('./components/Loading.vue')['default']
     My: typeof import('./components/post/My.vue')['default']
     NavBar: typeof import('./components/NavBar.vue')['default']
     PageContent: typeof import('./components/PageContent.vue')['default']

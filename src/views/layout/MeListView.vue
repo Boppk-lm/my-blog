@@ -148,12 +148,22 @@
 </template>
 
 <script setup lang='ts'>
-import { onMounted, reactive } from 'vue';
+import { onMounted, onBeforeUnmount } from 'vue';
+import { storeToRefs } from 'pinia';
 // 引入标签云
 import TagCloud from 'TagCloud'
+//使用pinia控制关于我 
+import { useMeStore } from '../../stores';
+const MeStore = useMeStore()
+const { wecome_title, wecome_content, constellatory, from, like, tagcloud } = storeToRefs(MeStore)
+
+let tagCloudInstance: { destroy?: () => void } | null = null
+let observer: MutationObserver | null = null
+
 onMounted(() => {
         const container = document.querySelector('#tagcloud')
-        const texts = tagcloud
+        if (!container) return
+        const texts = tagcloud.value
 
         const options = {
                 radius: 140,
@@ -163,25 +173,29 @@ onMounted(() => {
                 keep: true
         }
         // @ts-ignore 跳过检查
-        TagCloud(container, texts, options)
+        tagCloudInstance = TagCloud(container, texts, options)
         // 使用 MutationObserver 监听 <span> 是否出现
-        const observer = new MutationObserver(() => {
+        observer = new MutationObserver(() => {
                 const spans = document.querySelectorAll('#tagcloud span')
                 if (spans.length > 0) {
                         spans.forEach(span => {
                                 const rand = (Math.random() * 0.5 + 0.5).toFixed(2)
                                 span.setAttribute('style', `--scale: ${rand}`)
                         })
-                        observer.disconnect() // 完成后停止监听
+                        observer?.disconnect() // 完成后停止监听
+                        observer = null
                 }
         })
 
-        observer.observe(container!, { childList: true, subtree: true })
+        observer.observe(container, { childList: true, subtree: true })
 })
-//使用pinia控制关于我 
-import { useMeStore } from '../../stores';
-const MeStore = useMeStore()
-const { wecome_title, wecome_content, constellatory, from, like, tagcloud } = reactive(MeStore)
+
+onBeforeUnmount(() => {
+        observer?.disconnect()
+        observer = null
+        tagCloudInstance?.destroy?.()
+        tagCloudInstance = null
+})
 </script>
 
 <style lang="less" scoped>

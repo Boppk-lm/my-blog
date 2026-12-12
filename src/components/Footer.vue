@@ -3,17 +3,18 @@
 
             <div class="copyright">
                   <div>
-                        <a href="#">版本号</a>
+                        <router-link to="/log">开发历程</router-link>
                   </div>
-                  Copyright © 2022-2025 By
-                  <a href="#">LvDaMengの开发日志</a>
+                  Copyright © {{ copyrightYears }} By
+                  <router-link to="/">LvDaMengの开发日志</router-link>
                   All Rights Reserved.
             </div>
       </div>
 </template>
 
 <script setup lang='ts'>
-
+const year = new Date().getFullYear()
+const copyrightYears = year > 2025 ? `2025-${year}` : '2025'
 </script>
 
 <style lang="less" scoped>

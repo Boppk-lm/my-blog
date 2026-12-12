@@ -118,6 +118,8 @@ function goToClass(tagId: number) {
     img {
       width: 100%;
       height: 160px;
+      object-fit: cover;
+      display: block;
       transition: transform 0.3s;
     }
 

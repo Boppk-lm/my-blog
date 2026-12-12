@@ -97,13 +97,12 @@
 import nameAvatar from '@/assets/name.webp'
 //用pinia控制My部分
 import { useMyStore, useListStore } from '../../stores';
-import { reactive } from 'vue';
 import { storeToRefs } from 'pinia'
 import { siteDays } from '../../config'
 const MyStore = useMyStore()
 const listStore = useListStore()
 const { listLength, tagLength } = storeToRefs(listStore)
-const { name, individuality, affiche } = reactive(MyStore)
+const { name, individuality, affiche } = storeToRefs(MyStore)
 // 建站天数：建站日在 config.ts 里改
 const siteDay = siteDays()
 </script>

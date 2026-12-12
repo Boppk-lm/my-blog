@@ -47,7 +47,7 @@ const routes = [
         children: [
             {
                 path: '',
-                name: ' LogList',
+                name: 'LogList',
                 component: LogListView
             },
         ]
@@ -61,7 +61,7 @@ const routes = [
         children: [
             {
                 path: '',
-                name: ' MeList',
+                name: 'MeList',
                 component: MeListView
             },
         ]

@@ -1,7 +1,7 @@
 <template>
   <!-- 导航栏 -->
   <div class="nav-bar" :class="{ hide: isHidden }">
-    <NavBar :active="active" />
+    <NavBar />
   </div>
   <el-container>
     <!-- 顶部封面 -->
@@ -51,7 +51,6 @@ withDefaults(defineProps<{
   bg: string          // 封面大图
   smallBg: string     // 封面小图（先显示这个）
   title: string       // 封面标题
-  active: string      // 导航栏高亮项
   bubble?: boolean    // 要不要冒泡动画
 }>(), {
   bubble: true

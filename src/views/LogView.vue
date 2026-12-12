@@ -1,5 +1,5 @@
 <template>
-  <PageLayout :bg="bg" :small-bg="smallBg" :title="title" :active="active">
+  <PageLayout :bg="bg" :small-bg="smallBg" :title="title">
     <template #subtitle>
       <p>{{ string }}</p>
     </template>
@@ -13,7 +13,6 @@ import PageLayout from '../components/PageLayout.vue';
 //使用pinia控制标题
 import { useHideStore } from '../stores';
 const name = 'log'
-const active = 'log'  //控制导航栏地址
 const hidestore = useHideStore()
 const title = hidestore.TitleMap[name].hide
 const string = hidestore.TitleMap[name].string[0]
