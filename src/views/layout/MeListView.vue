@@ -73,12 +73,12 @@
                                         <div class="demo-progress">
 
                                                 <div class="progress" style="margin-top: 4px;">
-                                                        <el-progress :percentage="64" :text-inside="true"
+                                                        <el-progress :percentage="36" :text-inside="true"
                                                                 class="flash-progress" striped striped-flow
                                                                 :show-text="false" />
                                                         <div class="title">
-                                                                <span>外向 64%</span>
-                                                                <span>内向 36%</span>
+                                                                <span>外向 36%</span>
+                                                                <span>内向 64%</span>
                                                         </div>
                                                 </div>
                                                 <div class="progress">
@@ -90,11 +90,11 @@
                                                         </div>
                                                 </div>
                                                 <div class="progress">
-                                                        <el-progress :percentage="57" :text-inside="true" striped
+                                                        <el-progress :percentage="43" :text-inside="true" striped
                                                                 striped-flow color="#33a474" :show-text="false" />
                                                         <div class="title">
-                                                                <span>理性思考 57%</span>
-                                                                <span>情感细腻 43%</span>
+                                                                <span>理性思考 43%</span>
+                                                                <span>情感细腻 57%</span>
                                                         </div>
                                                 </div>
                                                 <div class="progress">
@@ -106,11 +106,11 @@
                                                         </div>
                                                 </div>
                                                 <div class="progress">
-                                                        <el-progress :percentage="56" :text-inside="true" striped
+                                                        <el-progress :percentage="44" :text-inside="true" striped
                                                                 striped-flow color="#f25e62" :show-text="false" />
                                                         <div class="title">
-                                                                <span>自信果断 56%</span>
-                                                                <span>情绪易波动 44%</span>
+                                                                <span>自信果断 44%</span>
+                                                                <span>情绪易波动 56%</span>
                                                         </div>
                                                 </div>
 
@@ -370,6 +370,7 @@ onBeforeUnmount(() => {
                 height: 100%;
 
                 :deep(span) {
+                        pointer-events: auto;
                         margin: 8px;
                         font-size: calc(14px + 6 * var(--scale));
                         font-weight: 500;
