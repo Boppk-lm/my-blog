@@ -1,0 +1,1 @@
+import{a7 as a,ao as t}from"./index-BIYCGRay.js";const o=r=>{const n=a(r)?r:[r],s=[];return n.forEach(e=>{var p;a(e)?s.push(...o(e)):t(e)&&((p=e.component)!=null&&p.subTree)?s.push(e,...o(e.component.subTree)):t(e)&&a(e.children)?s.push(...o(e.children)):t(e)&&e.shapeFlag===2?s.push(...o(e.type())):s.push(e)}),s};export{o as f};
