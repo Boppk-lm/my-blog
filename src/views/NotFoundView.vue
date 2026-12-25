@@ -102,10 +102,13 @@
       </svg>
     </div>
 
-    <!-- 左下角：提示语 + 大号 404 -->
+    <!-- 左下角：提示语 + 大号 404 + 彩蛋轻提示 -->
     <div class="navigation_scene">
       <span class="tip">Oops! Wrong way</span>
       <h1 class="big">404</h1>
+      <button type="button" class="car-hint" @click="crash">
+        点一下崖边的小车，送你回首页 →
+      </button>
     </div>
   </div>
 </template>
@@ -268,6 +271,24 @@ onBeforeUnmount(() => {
     line-height: 0.85;
     letter-spacing: -0.01em;
   }
+
+  .car-hint {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: rgba(0, 0, 0, 0.48);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      color: rgba(0, 0, 0, 0.82);
+      transform: translateX(2px);
+    }
+  }
 }
 
 /* ---------- 手机端 ---------- */
@@ -284,6 +305,11 @@ onBeforeUnmount(() => {
       top: 22px;
       left: 22px;
       font-size: 1rem;
+    }
+
+    .car-hint {
+      font-size: 0.82rem;
+      margin-top: 8px;
     }
   }
 }

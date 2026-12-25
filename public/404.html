@@ -111,9 +111,19 @@
       bottom: 0;
       left: 0;
       z-index: 10;
-      padding: 0 80px 40px;
+      padding: 74px 80px 40px;
       color: rgba(0, 0, 0, 0.5);
       font-weight: 400;
+    }
+
+    .tip {
+      position: absolute;
+      top: 22px;
+      left: 80px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #000;
+      pointer-events: none;
     }
 
     .big {
@@ -124,6 +134,24 @@
       letter-spacing: -0.01em;
     }
 
+    .car-hint {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: rgba(0, 0, 0, 0.48);
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .car-hint:hover {
+      color: rgba(0, 0, 0, 0.82);
+      transform: translateX(2px);
+    }
+
     /* ---------- 手机端 ---------- */
     @media (max-width: 768px) {
       .car {
@@ -131,7 +159,18 @@
         right: -2.5%;
       }
 
-      .navigation_scene { padding: 0 22px 26px; }
+      .navigation_scene { padding: 60px 22px 26px; }
+
+      .tip {
+        top: 22px;
+        left: 22px;
+        font-size: 1rem;
+      }
+
+      .car-hint {
+        font-size: 0.82rem;
+        margin-top: 8px;
+      }
     }
   </style>
 </head>
@@ -240,26 +279,33 @@
 
     <!-- 左下角 404 -->
     <div class="navigation_scene">
+      <span class="tip">Oops! Wrong way</span>
       <h1 class="big">404</h1>
+      <button type="button" class="car-hint">
+        点一下崖边的小车，送你回首页 →
+      </button>
     </div>
   </div>
 
   <script>
     (function () {
-      // 点小车：掉下悬崖，等它完全掉出画面（fall 动画 1.5s）再回首页
+      // 点小车（或左下角提示）：掉下悬崖，等它完全掉出画面（fall 动画 1.5s）再回首页
       var car = document.querySelector('.car');
+      var hint = document.querySelector('.car-hint');
       if (!car) return;
 
       var go = function () { window.location.href = '/'; };
-
-      car.addEventListener('click', function () {
+      var triggerCrash = function () {
         if (car.classList.contains('crash')) return;
         car.classList.add('crash');
         setTimeout(go, 1500);
-      });
+      };
+
+      car.addEventListener('click', triggerCrash);
+      if (hint) hint.addEventListener('click', triggerCrash);
 
       car.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') car.click();
+        if (e.key === 'Enter') triggerCrash();
       });
     })();
   </script>

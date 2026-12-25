@@ -103,9 +103,13 @@ const router = createRouter({
     history: createWebHashHistory(import.meta.env.BASE_URL),
     routes,
     // 切换页面时的滚动位置：新页面一律回到顶部，
-    // 只有浏览器前进/后退才恢复原来的位置（方便从文章退回列表时接着看）
-    scrollBehavior(_to, _from, savedPosition) {
+    // 详情页之间切换（点推荐文章、上下篇）直接平滑定位到正文区，不用重看一遍大头图，
+    // 浏览器前进/后退则恢复原来的位置（方便从文章退回列表时接着看）
+    scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition
+        if (to.name === 'PostContent' && from.name === 'PostContent') {
+            return { el: '.postcount', top: 64, behavior: 'smooth' }
+        }
         return { top: 0 }
     }
 })

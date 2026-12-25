@@ -100,6 +100,8 @@ onMounted(() => {
         position: relative;
         text-align: center;
         z-index: 2;
+        padding: 0 24px;
+        max-width: 960px;
 
         h1 {
             font-size: 48px;

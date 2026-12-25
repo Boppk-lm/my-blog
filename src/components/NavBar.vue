@@ -32,7 +32,9 @@
 
     <!-- 移动端顶栏：常驻，滚过封面后变白底 -->
     <div class="mobile-nav-top">
-      <img class="mobile-logo" src="../assets/logo.webp" alt="logo" />
+      <router-link to="/" class="mobile-logo-link" aria-label="回到首页">
+        <img class="mobile-logo" src="../assets/logo.webp" alt="logo" />
+      </router-link>
       <button class="mobile-menu-btn" aria-label="打开菜单" @click="isOpen = true">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round">
@@ -184,12 +186,22 @@ onBeforeUnmount(() => {
     -webkit-backdrop-filter: blur(10px);
   }
 
+  .mobile-logo-link {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-left: -4px;
+    padding: 0 4px;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .mobile-logo {
     width: 120px;
     height: auto;
     display: block;
     /* logo 图本身四周有大量透明留白，盒子比顶栏高，
-       不加这句会挡住顶栏下方一条区域的点击 */
+       保留 img 的 pointer-events: none，只让外层 44px 高的链接接点击，不挡顶栏下方区域 */
     pointer-events: none;
   }
 

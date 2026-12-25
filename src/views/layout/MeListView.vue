@@ -55,7 +55,7 @@
                                                 </div>
                                                 <div class="test">
                                                         <span>去</span>
-                                                        <a href="https://www.16personalities.com/ch">
+                                                        <a href="https://www.16personalities.com/ch" target="_blank" rel="noopener noreferrer">
                                                                 <img src="../../assets/test.svg" alt="测试"
                                                                         style="width: 100px;vertical-align: middle ">
                                                         </a>
@@ -130,7 +130,7 @@
                                                 <div class="welcome-text">嗨，你好呀！</div>
 
                                                 <p>欢迎光临我的小天地！很高兴你能来到这里。</p>
-                                                <p>这里主要分享 [我的编程学习笔记/旅行见闻/读书心得/生活随笔]。</p>
+                                                <p>这里主要分享我的编程学习笔记与日常随笔。</p>
                                                 <p>希望你能找到感兴趣的内容，也欢迎随时交流~<span class="emoji">😊</span></p>
 
                                         </div>

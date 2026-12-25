@@ -90,11 +90,17 @@
                                 </div>
                         </el-col>
                 </el-row>
-                <!-- 推荐文章：桌面端吸顶跟随，手机端隐藏 -->
-                <div class="recommend-sticky">
+                <!-- 推荐文章：跟随页面自然上下滚动，不吸顶固定 -->
+                <el-row class="recommend-row">
+                        <el-col :xs="24" :md="22">
+                                <Recommend />
+                        </el-col>
+                </el-row>
+                <!-- 仅长文目录等阅读辅助插槽在桌面端吸顶 -->
+                <div v-if="$slots['sticky-top']" class="sidebar-sticky">
                         <el-row>
                                 <el-col :xs="24" :md="22">
-                                        <Recommend />
+                                        <slot name="sticky-top" />
                                 </el-col>
                         </el-row>
                 </div>
@@ -317,14 +323,14 @@ const siteDay = siteDays()
                         }
                 }
         }
-        .recommend-sticky {
+        .sidebar-sticky {
                 position: sticky;
                 top: 20px;
         }
 }
 
 @media (max-width: 1024px) {
-        .my .recommend-sticky {
+        .my .sidebar-sticky {
                 position: static;
         }
 }
@@ -334,7 +340,8 @@ const siteDay = siteDays()
                 width: 100%;
                 margin: 0px;
 
-                .recommend-sticky {
+                .recommend-row,
+                .sidebar-sticky {
                         display: none;
                 }
 

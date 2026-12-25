@@ -12,6 +12,6 @@ export const useMyStore = defineStore('my', {
     state: (): MyItem => ({
         name: AUTHOR,
         individuality: '一个无趣的人',
-        affiche: '本站正在进行重要的系统升级和优化工作，以改善性能并提供更优质的用户体验。感谢您的理解与支持，升级后将带来更加完善的服务。敬请期待！'
+        affiche: '本站目前基本被 AI 接管了——代码它写、体积它算、陈年老坑它填，站主本人只负责在旁边拍板挑刺，偶尔写两篇随笔证明这里还有活人出没~'
     })
 })
