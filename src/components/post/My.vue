@@ -90,11 +90,20 @@
                                 </div>
                         </el-col>
                 </el-row>
+                <!-- 推荐文章：桌面端吸顶跟随，手机端隐藏 -->
+                <div class="recommend-sticky">
+                        <el-row>
+                                <el-col :xs="24" :md="22">
+                                        <Recommend />
+                                </el-col>
+                        </el-row>
+                </div>
         </div>
 </template>
 
 <script setup lang='ts'>
 import nameAvatar from '@/assets/name.webp'
+import Recommend from './Recommend.vue'
 //用pinia控制My部分
 import { useMyStore, useListStore } from '../../stores';
 import { storeToRefs } from 'pinia'
@@ -308,12 +317,26 @@ const siteDay = siteDays()
                         }
                 }
         }
+        .recommend-sticky {
+                position: sticky;
+                top: 20px;
+        }
+}
+
+@media (max-width: 1024px) {
+        .my .recommend-sticky {
+                position: static;
+        }
 }
 
 @media (max-width: 768px) {
         .my {
                 width: 100%;
                 margin: 0px;
+
+                .recommend-sticky {
+                        display: none;
+                }
 
                 .el-row {
                         margin-left: 0;

@@ -334,10 +334,13 @@ const goBack = () => {
         .sidebar {
                 flex: 0 0 30%; // 🔥 真正控制宽度
                 min-width: 0;
+                display: flex;
+                flex-direction: column;
         }
 
         .sidebar>* {
                 width: 100%; // 🔥 强制 My 铺满
+                flex: 1;
         }
 }
 
@@ -349,6 +352,14 @@ const goBack = () => {
                 .count,
                 .sidebar {
                         flex: 0 0 100%;
+                }
+
+                .sidebar {
+                        display: block;
+                }
+
+                .sidebar>* {
+                        flex: none;
                 }
         }
 }

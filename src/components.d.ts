@@ -33,6 +33,7 @@ declare module 'vue' {
     NavBar: typeof import('./components/NavBar.vue')['default']
     PageContent: typeof import('./components/PageContent.vue')['default']
     PageLayout: typeof import('./components/PageLayout.vue')['default']
+    Recommend: typeof import('./components/post/Recommend.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SvgIcon: typeof import('./components/iconfont/SvgIcon.vue')['default']
