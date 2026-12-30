@@ -1,25 +1,25 @@
 <template>
         <div class="postlist">
                 <div class="post">
-                        <!-- 顶栏：分类胶囊筛选 + 标题/简介即时搜索 -->
+                        <!-- 顶栏：极简底线分类切换 + 内联底线搜索 -->
                         <div class="filter-bar">
-                                <div class="tag-pills" role="tablist" aria-label="文章分类筛选">
+                                <div class="tag-tabs" role="tablist" aria-label="文章分类筛选">
                                         <button
                                                 v-for="cat in categories"
                                                 :key="cat.tagId"
                                                 type="button"
                                                 role="tab"
                                                 :aria-selected="activeTagId === cat.tagId"
-                                                class="tag-pill"
+                                                class="tag-tab"
                                                 :class="{ active: activeTagId === cat.tagId }"
                                                 @click="activeTagId = cat.tagId"
                                         >
-                                                {{ cat.tag }}
-                                                <em class="pill-count">{{ cat.count }}</em>
+                                                <span class="tab-label">{{ cat.tag }}</span>
+                                                <em class="tab-count">{{ cat.count }}</em>
                                         </button>
                                 </div>
 
-                                <div class="search-box">
+                                <div class="search-box" :class="{ filled: keyword.length > 0 }">
                                         <el-icon :size="15" class="search-icon">
                                                 <Search />
                                         </el-icon>
@@ -167,55 +167,85 @@ const resetFilter = () => {
 
 .filter-bar {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px 16px;
+        gap: 12px 24px;
+        padding: 4px 2px 0;
         margin-bottom: 20px;
-        border-radius: 10px;
-        background-color: #fff;
+        border-bottom: 1px solid #e4e8ee;
 }
 
-.tag-pills {
+.tag-tabs {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 24px;
 }
 
-.tag-pill {
+.tag-tab {
+        position: relative;
         display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
+        align-items: baseline;
+        gap: 5px;
+        padding: 8px 2px 11px;
         border: none;
-        border-radius: 999px;
-        background-color: #f4f6f9;
-        color: #555;
-        font-size: 14px;
-        font-weight: 500;
+        background: transparent;
+        color: #86909c;
+        font-family: "阿里巴巴普惠体 Light", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
         cursor: pointer;
-        transition: background-color 0.2s, color 0.2s, transform 0.15s;
+        transition: color 0.2s ease;
 
-        .pill-count {
+        .tab-count {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
                 font-style: normal;
                 font-size: 12px;
-                opacity: 0.7;
+                font-weight: 400;
+                color: #b4bbc5;
+                font-variant-numeric: tabular-nums;
+                transition: color 0.2s ease;
+        }
+
+        &::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: -1px;
+                width: 0;
+                height: 2px;
+                border-radius: 2px;
+                background-color: #409eff;
+                transform: translateX(-50%);
+                transition: width 0.25s ease, opacity 0.25s ease;
+                opacity: 0;
         }
 
         &:hover {
-                background-color: #409eff1a;
-                color: #409eff;
+                color: #303133;
+
+                .tab-count {
+                        color: #7c8591;
+                }
+
+                &::after {
+                        width: 45%;
+                        opacity: 0.35;
+                }
         }
 
         &.active {
-                background-color: #409eff;
-                color: #fff;
-                font-weight: 600;
+                color: #1f2329;
 
-                .pill-count {
-                        opacity: 0.9;
+                .tab-count {
+                        color: #409eff;
+                }
+
+                &::after {
+                        width: 100%;
+                        opacity: 1;
                 }
         }
 }
@@ -224,59 +254,93 @@ const resetFilter = () => {
         position: relative;
         display: flex;
         align-items: center;
-        flex: 0 1 240px;
-        min-width: 190px;
+        flex: 0 1 200px;
+        min-width: 168px;
+        margin-bottom: -1px;
+        border-bottom: 1px solid transparent;
+        transition: flex-basis 0.25s ease, border-color 0.2s ease;
+
+        &::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: -1px;
+                width: 0;
+                height: 2px;
+                border-radius: 2px;
+                background-color: #409eff;
+                transform: translateX(-50%);
+                transition: width 0.25s ease;
+                pointer-events: none;
+        }
+
+        &:hover {
+                border-bottom-color: #cbd3de;
+
+                .search-icon {
+                        color: #606875;
+                }
+        }
+
+        &:focus-within {
+                flex-basis: 236px;
+
+                .search-icon {
+                        color: #409eff;
+                }
+
+                &::after {
+                        width: 100%;
+                }
+        }
+
+        &.filled .search-icon {
+                color: #409eff;
+        }
 
         .search-icon {
                 position: absolute;
-                left: 12px;
-                color: #a8abb2;
+                left: 2px;
+                color: #9aa3af;
                 pointer-events: none;
+                transition: color 0.2s ease;
         }
 
         .search-input {
                 width: 100%;
-                height: 34px;
-                padding: 0 30px 0 34px;
-                border: 1px solid #e4e7ed;
-                border-radius: 999px;
-                background-color: #f9fafc;
-                color: #303133;
+                height: 38px;
+                padding: 4px 24px 7px 24px;
+                border: none;
+                background: transparent;
+                color: #222;
                 font-size: 13.5px;
                 outline: none;
-                transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 
                 &::placeholder {
-                        color: #a8abb2;
-                }
-
-                &:focus {
-                        border-color: #409eff;
-                        background-color: #fff;
-                        box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.12);
+                        color: #a3acb8;
                 }
         }
 
         .clear-btn {
                 position: absolute;
-                right: 8px;
-                width: 20px;
-                height: 20px;
+                right: 0;
+                width: 22px;
+                height: 22px;
                 padding: 0;
                 border: none;
                 border-radius: 50%;
-                background-color: #e4e7ed;
-                color: #606266;
-                font-size: 13px;
+                background: transparent;
+                color: #9aa3af;
+                font-size: 16px;
                 line-height: 1;
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                transition: background-color 0.2s, color 0.2s;
+                transition: background-color 0.2s ease, color 0.2s ease;
 
                 &:hover {
-                        background-color: #c0c4cc;
+                        background-color: rgba(0, 0, 0, 0.06);
                         color: #303133;
                 }
         }
@@ -297,30 +361,59 @@ const resetFilter = () => {
 
         .reset-btn {
                 padding: 6px 16px;
-                border: 1px solid #b3d8ff;
-                border-radius: 999px;
-                background-color: #ecf5ff;
-                color: #409eff;
+                border: 1px solid #dcdfe6;
+                border-radius: 6px;
+                background-color: transparent;
+                color: #606266;
                 font-size: 13px;
                 cursor: pointer;
-                transition: background-color 0.2s, color 0.2s;
+                transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 
                 &:hover {
-                        background-color: #409eff;
                         border-color: #409eff;
-                        color: #fff;
+                        background-color: #409eff0d;
+                        color: #409eff;
                 }
         }
 }
 
 @media (max-width: 768px) {
         .filter-bar {
-                padding: 10px 12px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 0;
                 margin-bottom: 14px;
+                border-bottom: none;
+        }
+
+        .tag-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 20px;
+                padding: 0 2px;
+                border-bottom: 1px solid #e4e8ee;
+                scrollbar-width: none;
+
+                &::-webkit-scrollbar {
+                        display: none;
+                }
+        }
+
+        .tag-tab {
+                flex-shrink: 0;
+                font-size: 15px;
         }
 
         .search-box {
-                flex: 1 1 100%;
+                flex: none;
+                width: 100%;
+                margin-bottom: 0;
+                border-bottom: 1px solid #e4e8ee;
+
+                &:focus-within {
+                        flex-basis: auto;
+                }
         }
 }
 </style>
